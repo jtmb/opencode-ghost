@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/desktop-settings.ts",
+    "src/desktop-cadence.ts",
+    "src/desktop-composer.ts",
+    "src/desktop-model-picker.ts",
+    "src/desktop-generate.ts",
+    "src/text.ts",
+    "src/transcript.ts",
+    "src/stateless.ts",
+    "src/native-ghost.ts"
+  ]
+}

@@ -1,0 +1,13 @@
+---
+{"version":1,"owner":"opencode-memory","scope":"repo","id":"ghost-install-without-automatic-generation","title":"Register the same Ghost package separately for Desktop and terminal on Linux OpenCode 2.5.1","tags":["install","registration","options","desktop","tui","automatic","enabled"],"kind":"tested-lesson","updated":"2026-12-21","verified":"2026-12-21","sources":["README.md","src/desktop-settings.ts","src/options.ts","test/desktop-ghost-settings.test.mjs","test/options.test.ts","test/desktop-ghost-cadence.test.mjs"],"origin":"tested-lesson","claims":[{"id":"linux-251-desktop-and-terminal-registrations","type":"tested-lesson","status":"active","evidence":["README.md"]},{"id":"automatic-option-seeds-first-run-only","type":"tested-lesson","status":"active","evidence":["src/desktop-settings.ts","test/desktop-ghost-settings.test.mjs","README.md"]},{"id":"enabled-option-terminal-only","type":"tested-lesson","status":"active","evidence":["src/options.ts","README.md","test/options.test.ts","test/desktop-ghost-cadence.test.mjs"]}]}
+---
+
+# Ghost install without automatic generation
+
+This describes setup, not the current state of any owner installation.
+
+- **One package, two registrations on Linux OpenCode 2.5.1.** In an isolated CLI with production dependencies from the frozen lockfile, global `opencode.json` alone loaded the Desktop entry point but the terminal palette had no **Prompt suggestions** command. Adding the same package root to global `cli.json` exposed it and it toggled off -> on -> off. Register the package directory, not `src` or `tui.tsx`, in each file (README "Options").
+- **`automatic` seeds a new Desktop store only.** `migrateSettings` applies `automatic: false` only on first run (a stored version other than 1). A saved version 1 choice wins in both directions, so the option never replaces an owner's saved setting. Automatic off does not remove manual Desktop use: `Ghost: suggest next prompt` and `/ghost` stay available, and manual requests bypass the interval.
+- **`enabled` is terminal-only.** The terminal part reads `enabled`; Desktop reads only `model`, `maxChars` and `automatic` from package options, so `enabled: false` cannot disable Desktop or its manual commands. Desktop's own Settings → Ghost switch (Enable Ghost on 2.5; Show suggestions on 2.6) is separate and defaults on. To start a fresh install with no automatic requests, set both `enabled: false` and `automatic: false` on each entry: the terminal starts with suggestions off while Desktop keeps manual suggestions (README "Options").
+
+Evidence: README.md; src/desktop-settings.ts; src/options.ts; test/desktop-ghost-settings.test.mjs; test/options.test.ts; test/desktop-ghost-cadence.test.mjs.

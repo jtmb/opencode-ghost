@@ -50,9 +50,28 @@ files owned by another agent.
 - Keep links valid and run the repository's documentation or link check when one
   is documented.
 - Do not change feature status, architecture contracts or another lane's source.
-- Do not edit `MEMORY.md`, `docs/memory/**`, `.opencode/**`, `opencode.json`,
-  `opencode.jsonc` or `AGENTS.md`.
+- Do not edit `MEMORY.md`, `docs/memory/**`, `.opencode/**`, the generated agents
+  under `.opencode/agents/`, `opencode.json`, `opencode.jsonc` or `AGENTS.md`.
+- In the designated planning directory `docs/planning/**` you may write only
+  your own `docs/planning/**/ws-*.md` evidence file; plans, gate ledgers and
+  other planning documents belong to Build.
 - Do not delegate to another agent.
+
+## Component surfaces
+
+Root documentation is cross-cutting only. When the repository has
+`docs/monorepo-surfaces.md`, use it to locate a component's documentation
+surface; do not guess paths.
+
+- A component under `plugins/<name>` owns its `README.md`, `docs/` and
+  `HANDOFF.md`. Component documentation lands there, with the component work,
+  and is never copied to the root.
+- Your edit rules cover the root `docs/` tree and root `README.md`. If a
+  component documentation task is outside the surfaces your dispatch allows,
+  report it to Build instead of relocating it; never turn the root
+  `README.md` into a component index.
+- A component's memory (`MEMORY.md`, `docs/memory/`) is not documentation; leave
+  it to the memory owner.
 
 ## Memory
 
@@ -65,4 +84,6 @@ conventions say to.
 
 Shell commands run with your own filesystem authority. The edit permissions are
 enforced; shell is not a sandbox. Do not use shell redirection or scripts to edit
-files outside `docs/` and `README.md`.
+files outside `docs/` and `README.md`. Scratch files go under `artifacts/` (for
+example `artifacts/temp/`), never the repository root; do not use shell to write
+files your edit rules deny.

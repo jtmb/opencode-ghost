@@ -70,7 +70,7 @@ export default Plugin.define({
     const warnGeneration = (error: unknown) => {
       lifecycle.warn(() => context.ui.toast.show({
         title: "Ghost",
-        message: error instanceof Error && /^(No default small model|Invalid suggestion model)/.test(error.message)
+        message: error instanceof Error && /^(No default small model|Invalid suggestion model|Suggestion model not available)/.test(error.message)
           ? error.message
           : "Suggestions unavailable. Use /suggest model provider/model to select a supported generation model.",
         variant: "warning",

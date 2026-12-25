@@ -8,6 +8,23 @@ export function isNoSmallModel(error: unknown): boolean {
   return error instanceof Error && error.message === NO_SMALL_MODEL
 }
 
+/** Prefix of the error for a chosen model the server no longer lists (for example a retired free model). */
+export const MODEL_NOT_LISTED = "Suggestion model not available"
+
+/** The chosen suggestion model is missing from the server's model list. Ghost never falls back, so it says so. */
+export class ModelNotListedError extends Error {
+  readonly model: string
+  constructor(model: string) {
+    super(`${MODEL_NOT_LISTED}: ${model} is not in this server's model list`)
+    this.name = "ModelNotListedError"
+    this.model = model
+  }
+}
+
+export function isModelNotListed(error: unknown): error is ModelNotListedError {
+  return error instanceof Error && error.message.startsWith(`${MODEL_NOT_LISTED}: `)
+}
+
 export type SmallModelClient = {
   agent: Pick<OpenCodeClient["agent"], "list">
   model: Pick<OpenCodeClient["model"], "default" | "list">
@@ -121,14 +138,28 @@ export async function resolveExplicitModel(
   catalog: Catalog = directCatalog(client),
 ): Promise<SuggestionModel | undefined> {
   if (signal.aborted) return undefined
-  if (model.variant) return model
+  const find = (models: readonly ModelInfo[]) => models.find((info) => info.providerID === model.providerID && info.id === model.modelID)
+  let listed: { models: readonly ModelInfo[]; cached: boolean }
+  let info: ModelInfo | undefined
   try {
-    const listed = await catalog.list(location, signal)
-    if (signal.aborted) return undefined
-    return withLowEffortVariant(model, listed.models.find((info) => info.providerID === model.providerID && info.id === model.modelID))
+    listed = await catalog.list(location, signal)
+    info = find(listed.models)
+    // A cached list can predate a newly added model: check a fresh list before calling the model missing.
+    if (!info && listed.cached && !signal.aborted) {
+      listed = await catalog.list(location, signal, true)
+      info = find(listed.models)
+    }
   } catch {
+    // The list itself failed: let generation answer for the model.
     return signal.aborted ? undefined : model
   }
+  if (signal.aborted) return undefined
+  // A non-empty list without the chosen model means the provider withdrew it (or it was mistyped). Generation would
+  // fail after its retries with no reason shown, so stop here with an error that names the model.
+  // Only a list that includes the model's own provider can say the model is gone: a provider that is missing from the
+  // list (not loaded, failed, signed out) cannot judge, so generation answers for it (review 40-R1 finding 1).
+  if (!info && listed.models.some((m) => m.providerID === model.providerID)) throw new ModelNotListedError(`${model.providerID}/${model.modelID}`)
+  return model.variant ? model : withLowEffortVariant(model, info)
 }
 
 const LOW_EFFORT_VARIANTS = ["none", "minimal", "low"]

@@ -1,31 +1,32 @@
 {
   "version": 1,
   "generated": {
-    "by": "orchestrator",
-    "at": "2026-11-21T16:53:47.133Z",
+    "by": "build",
+    "at": "2026-11-26T02:14:38.699Z",
     "generatorVersion": 1,
     "templateVersion": 1,
-    "templatesSha256": "3ee2116d1c585387bb579733868ec32637fa8a7f85d10ac8ec86a82560be6247",
+    "templatesSha256": "1bc75bd537b90b48336e72785089f1477f1964ce159ad663b71ed4735cd259a8",
     "confidence": "high",
     "inputs": {
       ".github/workflows/ci.yml": "d8d8848d3de525b1ac725aa3a0013f5ad0c1902fb62d9cd7aa4cd2422277863a",
       ".github/workflows/release.yml": "ef5d5c2c3efbe9e29454c24025374450eba42206aa5493504e7348a45f0ffd27",
       "AGENTS.md": "db33fcaa544e52201b3f59f1e2f7ccf5472daddb825dd78bee969e09569cddfb",
+      "docs/memory/planning-directory.json": "c8f13257263ee6c2160d455df64317d035d80cf0c2eab324c8d208a19b3f539b",
       "opencode.json": "bed5ec1bb95d78176c511828a1fadb97da6a4d1430e04a5a99ee90b22903e56c",
-      "package.json": "5601603c83c77ec550ca821bca3c394bd28cfa92074706d66a0486c391efc3b8",
-      "README.md": "5e3804a708774cf06d4504b5d9c58ddba881219fa276f1fcccdfc300c707b8fa"
+      "package.json": "78a92038a37ee7dd3c7855093cf3cfa29c396999198e350d8a66243a6482f076",
+      "README.md": "71fa11c23d19d85c45173558e53824ce44f7bfd1e10988acb5c07ac415f86b3d"
     },
     "outputs": {
-      ".opencode/agents/lane-scripts.md": "b9da40d43db27fe0d617a582b6419514e90ce80399a8a9e935381cb5b22e2968",
-      ".opencode/agents/lane-src.md": "991e6e76867d7dff756be609ef4304d28643f43276a4e5cf80a9e833d5b57b08",
-      ".opencode/agents/lane-test.md": "141bcf4a627fee4100eb8e714dacffcf455dfbe271cb4fefdebb3e7635aad791",
-      ".opencode/agents/lane-tests.md": "e8cc695b5970b7d1124ae5051539606297df7420fab0ead71b4867230a621e05",
-      ".opencode/agents/integrator.md": "df42e9f9d6dabe056891fe26f5116703b84adaf60a3df26cc6ddf3724bc1931e",
-      ".opencode/agents/docs-writer.md": "abf00f82a3d00f27fb2d00c6939d75187bc86ae3a54df1da6366d472bc815b23",
-      ".opencode/agents/reviewer.md": "88c3b64e1af5ea3ec1c41eaed7c04254d257c0eb18506c9753ef849627bedb31",
-      ".opencode/agents/memory-curator.md": "0b312134f44d67d76ffe9427425f80a10a990d6434b0baa1e70f79e5e74035ad"
+      ".opencode/agents/docs-writer.md": "1f5d149a1b94521aa610ddd42a80a31c5823a6b13f43850805f584217c7427bb",
+      ".opencode/agents/integrator.md": "459fb2c3a1161e4fc0fee7d7bafd4207d75a0ff72a73099c1e3799fee3c62cca",
+      ".opencode/agents/lane-scripts.md": "7d919986405bcd1560f683b73f9c1ca3bb8dd752ac70b0253ee60da52e0843e0",
+      ".opencode/agents/lane-src.md": "25d39d4af09588934f427dd9fe8599baf7cd1e40cac305d357634b77c4c02d9f",
+      ".opencode/agents/lane-test.md": "6c8449e24da3ba65684cbd2756f1d539040d14123c54cebd76b9bda886534ffe",
+      ".opencode/agents/lane-tests.md": "bceb35e79da68b0420e512ed3468185f46cbb7f09d67c84994ca8bad466d6f81",
+      ".opencode/agents/memory-curator.md": "4877a17b8afafa4d249275da01034cf91d0b073ca00e498311afeffa9d5b3d60",
+      ".opencode/agents/reviewer.md": "88c3b64e1af5ea3ec1c41eaed7c04254d257c0eb18506c9753ef849627bedb31"
     },
-    "payloadSha256": "68f721356bfbbb42433176e5cf1f7ec9c7e2619e5aa8c50d96e57924afda5828"
+    "payloadSha256": "263fa9612ba4694f8abff98c958125d3f949e0c01ae0c22326bbf11007181ba6"
   },
   "lanes": {
     "scripts": {
@@ -88,6 +89,10 @@
     {
       "field": "lane.tests.test",
       "reason": "No lane-scoped test command was detected for tests; add one to the manifest after review."
+    },
+    {
+      "field": "vcs",
+      "reason": "No Git checkout was detected; the integrator cannot commit until one exists."
     }
   ]
 }

@@ -4,7 +4,6 @@ node_modules/
 *.bak.*
 *.log
 dist/*
-!dist/gui-experimental.cjs
 *.tgz
 .husky/_/
 package-lock.json

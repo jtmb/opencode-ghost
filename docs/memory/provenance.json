@@ -1,0 +1,153 @@
+{
+  "notes": {
+    "desktop-automatic-free-model": {
+      "applied": "2026-12-23T04:28:37+00:00",
+      "note_sha256": "633636351e2e8ea6de22d078578f00d2227695019b05f72752bafc0e79f98c45",
+      "origin": "user-instruction",
+      "review": {
+        "basis": "user-instruction",
+        "recorded": "2026-12-23T04:28:37+00:00",
+        "reference": "Owner messages of 2026-12-22 on card mxzlpdaa-a-0be6v7"
+      },
+      "sources": {
+        "gui/init.js": "4e395bc788fff8c737d10191db25de600224df1fb0bd5b0d8e99892b7cfe1cdf",
+        "src/free-model.ts": "7cb246eb7ce570b8d51424188c86af88c6edb2a29b9560153c96a459165e2939",
+        "src/native-ghost.ts": "8f4305ae6f7c5969fb5dc2d7902c57259a7939e8cd0c67848504ac7df12ecec5",
+        "test/desktop-ghost-free-model.test.mjs": "339f83cff50afd2aa3e42537a13ebf88f316f3694bba1c60607e3b74843c8bc9",
+        "test/native-gui.test.mjs": "e50b7a5fa989ceac46534257a3bb2ca5a0ad987d236a6b9f5594c6b95ec73f13"
+      },
+      "updated": "2026-12-22",
+      "verified": "2026-12-22"
+    },
+    "desktop-settings-and-cadence": {
+      "applied": "2026-12-23T04:59:04+00:00",
+      "note_sha256": "7454a8f2e53b0693333da7f960a506299adef58b45890b6dcd07a42d9f211e30",
+      "origin": "user-instruction",
+      "review": {
+        "basis": "user-instruction",
+        "recorded": "2026-12-23T04:59:04+00:00",
+        "reference": "Owner messages of 2026-12-22 on card mxzlpdaa-a-0be6v7"
+      },
+      "sources": {
+        "README.md": "a981812322436c6da20559e06d9900d491d58f1c864d2b58cc076ccae9b20958",
+        "gui/init.js": "4e395bc788fff8c737d10191db25de600224df1fb0bd5b0d8e99892b7cfe1cdf",
+        "src/desktop-cadence.ts": "4010dc60d132bdf55b647f5b2066dfb94a0c9c46d1764c1b8bfc6e21f2429943",
+        "src/desktop-settings.ts": "25e739a8e653b835b29303ad1764bd6c8fadc45b339e45c379e0116ecaa804c1"
+      },
+      "updated": "2026-12-22",
+      "verified": "2026-12-22"
+    },
+    "free-test-models": {
+      "applied": "2026-12-22T01:11:49+00:00",
+      "note_sha256": "b94e806811dba6f51a60d0a6008e1cc1e62db69f7eca75b92dd81efded64808c",
+      "origin": "user-instruction",
+      "review": {
+        "basis": "user-instruction",
+        "recorded": "2026-12-22T01:11:49+00:00",
+        "reference": "Owner decision 2026-11-25 in Ghost chat ses_<redacted>: only free models from OpenCode Go for tests and the owner's instance"
+      },
+      "sources": {
+        "README.md": "2c1f1405fb10d3dd581f91c0182e8d70132a2e65026dcaadc8ed3b755034e78d",
+        "scripts/desktop-fixture-provider.mjs": "b2a8655999393ebeea4d07d6082fa08e15bb20d37662db970e8588d01f4e4403"
+      },
+      "updated": "2026-12-17",
+      "verified": "2026-12-21"
+    },
+    "ghost-desktop-2-6-native-window": {
+      "applied": "2026-12-23T04:29:21+00:00",
+      "note_sha256": "e95b2314d551f71c6dbbd19f4745d7083b5e2da65df527e45ac38bb08ed102ca",
+      "origin": "user-instruction",
+      "review": {
+        "basis": "user-instruction",
+        "recorded": "2026-12-23T04:29:21+00:00",
+        "reference": "Owner messages of 2026-12-22 on card mxzlpdaa-a-0be6v7"
+      },
+      "sources": {
+        "docs/TESTING.md": "c8b3087e5b655370ecccedbd8b7edd65a7ff4bdc8de8fc1e890d7629c90a6178",
+        "gui/init.js": "4e395bc788fff8c737d10191db25de600224df1fb0bd5b0d8e99892b7cfe1cdf",
+        "package.json": "4a7e417fed6e2a3fb6a721aa2fdb2c6a8d88cc83e80c4b4f0f5cf73b5bb2954c",
+        "src/native-ghost.ts": "8f4305ae6f7c5969fb5dc2d7902c57259a7939e8cd0c67848504ac7df12ecec5",
+        "test/native-gui.test.mjs": "e50b7a5fa989ceac46534257a3bb2ca5a0ad987d236a6b9f5594c6b95ec73f13"
+      },
+      "updated": "2026-12-22",
+      "verified": "2026-12-22"
+    },
+    "ghost-install-without-automatic-generation": {
+      "applied": "2026-12-22T01:11:49+00:00",
+      "note_sha256": "0195e7d0b36a743abc382cb12887ee877c8bc332fa07ab0e19480874b4905240",
+      "origin": "tested-lesson",
+      "review": {
+        "basis": "tested-lesson",
+        "recorded": "2026-12-22T01:11:49+00:00",
+        "reference": "Isolated Linux OpenCode 2.5.1 CLI runs recorded in README.md; sources re-read 2026-12-17"
+      },
+      "sources": {
+        "README.md": "2c1f1405fb10d3dd581f91c0182e8d70132a2e65026dcaadc8ed3b755034e78d",
+        "src/desktop-settings.ts": "873e8434ca19b688c54738b53e1eaf499912cbffc8c172084603a78b6c96e3cf",
+        "src/options.ts": "71a88de63c40baba9fb981906b71275ca1528f2658e09256372a6e6b8c728f77",
+        "test/desktop-ghost-cadence.test.mjs": "037cd0c0c79882a01a08a85bc4d67df5958239e58a7993d4b803c99791a8728a",
+        "test/desktop-ghost-settings.test.mjs": "f393174c9ecce539a40b31afa88ddf554511c3bc4756a7de5d4e026746ee6206",
+        "test/options.test.ts": "9fb2c2f8863e06bda4c2b1a9b272d2919bbcb590597457ed2c03b4467df5dd87"
+      },
+      "updated": "2026-12-21",
+      "verified": "2026-12-21"
+    },
+    "ghost-window-build-report": {
+      "applied": "2026-12-21T22:00:44+00:00",
+      "note_sha256": "999e738e05e8922cc094bd385b49ead81d75d07745a2d3af70f9e3c7ad4e8d52",
+      "origin": "tested-lesson",
+      "review": {
+        "basis": "tested-lesson",
+        "recorded": "2026-12-21T22:00:44+00:00",
+        "reference": "Restored pre-cleanup origin (b9a11134): Reviewer: guard token creation as well as provision; throwing host failed both prior bundles; both rebuilt twice byte-identically"
+      },
+      "sources": {
+        "docs/TESTING.md": "866032919b37622cb43264825260fa945517bba164d555266844a2713d3b6922",
+        "gui/init.js": "72b084f4218646abc3234cd9c30379efb5efcaa417b9038219c9d4e479396046",
+        "gui/plugin.toml": "30d362baf03f67b144fdb116fa81f907b20651552480f6e437c1fe8434c197db"
+      },
+      "updated": "2026-12-21",
+      "verified": "2026-12-21"
+    },
+    "ghost-withdrawn-model-is-reported": {
+      "applied": "2026-12-21T22:00:44+00:00",
+      "note_sha256": "82b13e60ad0c59d4fc0d4986b029ff6351a8a23ee520d0240480dfc7993c26f7",
+      "origin": "tested-lesson",
+      "review": {
+        "basis": "tested-lesson",
+        "recorded": "2026-12-21T22:00:44+00:00",
+        "reference": "Owner instruction 2026-12-17: keep memory lean and current"
+      },
+      "sources": {
+        "README.md": "2c1f1405fb10d3dd581f91c0182e8d70132a2e65026dcaadc8ed3b755034e78d",
+        "gui/init.js": "72b084f4218646abc3234cd9c30379efb5efcaa417b9038219c9d4e479396046",
+        "src/desktop-generate.ts": "0c362a560d95226eb4f6eb3ab50bc150f104dd681ce3ed987c3896571a0e3c80",
+        "src/text.ts": "c4023baf901b36872ee4e5dbc87a128230ab87b22a623e8ef875054f714aa083",
+        "test/desktop-ghost-generate.test.mjs": "5f480dab875d0ea630c63a3f91ef61a1ce0ec42f6df00d10148eecacf791f7e8",
+        "test/model.test.ts": "64caa6ff7b70f5f5f87c12d7145ea171aebf7ba88f1e052c4add59262c48bc53"
+      },
+      "updated": "2026-12-21",
+      "verified": "2026-12-21"
+    },
+    "repository-guide": {
+      "applied": "2026-12-15T16:05:38+00:00",
+      "archive": "docs/memory/archive/repository-guide.md",
+      "lifecycle": "archived",
+      "note_sha256": "20d97cf8c24b32837d4c37e143f3d16be4deeddee0f2a3a56a5774fbc090366a",
+      "origin": "unknown",
+      "retiredAt": "2026-12-17T21:17:41+00:00",
+      "review": {
+        "basis": "unknown",
+        "recorded": "2026-12-15T16:05:38+00:00",
+        "reference": null
+      },
+      "sources": {
+        "AGENTS.md": "db33fcaa544e52201b3f59f1e2f7ccf5472daddb825dd78bee969e09569cddfb",
+        "README.md": "53b6300d785e87e1b6954a10a0af2ca4fbb6e4740604e666fa450e45588bd7f7"
+      },
+      "updated": "2026-12-15",
+      "verified": "2026-12-15"
+    }
+  },
+  "version": 1
+}

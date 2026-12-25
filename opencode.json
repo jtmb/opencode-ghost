@@ -1,4 +1,6 @@
 {
-  "instructions": ["/home/brajam/repos/AGENTS.md",
-    "MEMORY.md"
+  "instructions": ["~/.config/opencode/AGENTS.md",
+
+
+    "~/.config/opencode/docs/RULES.md"
   ]}

@@ -5,6 +5,10 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+<!-- Pending release (generated from Conventional Commits):
+Added — desktop: Searchable model picker for the suggestion model.
+-->
+
 ## [1.4.0] - 2026-11-20
 
 ### Added
@@ -19,7 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The desktop part generates through the stateless `generate.text` endpoint, takes over
   the composer's placeholder overlay while a suggestion is visible, and restores it
   afterwards.
-- Local GUI bundles build with Vite; `dist/gui-experimental.cjs` ships with the release.
+- Local GUI bundles built with Vite; `dist/gui-experimental.cjs` shipped with that release
+  (removed 2026-12-21 with the legacy 2.5 bundle; Desktop 2.6 uses the native window in `gui/`).
 
 ### Fixed
 

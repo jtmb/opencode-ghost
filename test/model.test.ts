@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { parseSuggestCommand, suggestionModel } from "../src/options"
 import type { AgentInfo, ModelInfo } from "@opencode/client"
-import { NO_SMALL_MODEL, createCatalog, resolveExplicitModel, resolveSmallModel, selectSmallModel, type SmallModelClient } from "../src/text"
+import { NO_SMALL_MODEL, ModelNotListedError, createCatalog, isModelNotListed, resolveExplicitModel, resolveSmallModel, selectSmallModel, type SmallModelClient } from "../src/text"
 import { generateSuggestion } from "../src/stateless"
 import { createLifecycle } from "../src/lifecycle"
 
@@ -116,8 +116,41 @@ test("small and variantless title models use the first supported low-effort vari
 test("explicit overrides gain a supported low-effort variant without reselecting the model", async () => {
   const { api, calls } = client([], [model({ providerID: "google-vertex", id: "gemini-3.8-flash", family: "gemini-flash", variants: [{ id: "low" }, { id: "high" }] })])
   expect(await resolveExplicitModel(api, location, signal(), { providerID: "google-vertex", modelID: "gemini-3.8-flash" })).toEqual({ providerID: "google-vertex", modelID: "gemini-3.8-flash", variant: "low" })
-  expect(await resolveExplicitModel(api, location, signal(), { providerID: "other", modelID: "unknown" })).toEqual({ providerID: "other", modelID: "unknown" })
+  expect(calls).toEqual(["list"])
+})
+
+// Card 40: this test used to expect an unlisted explicit model to pass through unchanged, so a withdrawn model
+// (opencode-go/beam-free) went on to generation, failed after its retries, and Ghost showed nothing.
+test("an explicit model the server no longer lists is an error that names it, not a silent pass-through", async () => {
+  const { api } = client([], [model({ providerID: "opencode-go", id: "beam-contributor" })])
+  const gone = resolveExplicitModel(api, location, signal(), { providerID: "opencode-go", modelID: "beam-free" })
+  await expect(gone).rejects.toBeInstanceOf(ModelNotListedError)
+  await expect(resolveExplicitModel(api, location, signal(), { providerID: "opencode-go", modelID: "beam-free" }))
+    .rejects.toThrow("Suggestion model not available: opencode-go/beam-free is not in this server's model list")
+  // A chosen variant does not skip the check.
+  const withVariant = await resolveExplicitModel(api, location, signal(), { providerID: "opencode-go", modelID: "beam-free", variant: "low" }).catch((error) => error)
+  expect(isModelNotListed(withVariant)).toBe(true)
+  // A listed model with a variant keeps it.
+  expect(await resolveExplicitModel(api, location, signal(), { providerID: "opencode-go", modelID: "beam-contributor", variant: "high" }))
+    .toEqual({ providerID: "opencode-go", modelID: "beam-contributor", variant: "high" })
+})
+
+test("a stale cached list is refreshed before a model is called missing; an empty or failed list cannot judge", async () => {
+  let listed = [model({ providerID: "p", id: "old" })]
+  const calls: string[] = []
+  const api = { model: { list: async () => { calls.push("list"); return { location, data: listed } } } } as unknown as Pick<SmallModelClient, "model">
+  const catalog = createCatalog(api, 60_000, () => 0)
+  await catalog.list(location, signal())
+  listed = [model({ providerID: "p", id: "old" }), model({ providerID: "p", id: "new" })]
+  expect(await resolveExplicitModel(api, location, signal(), { providerID: "p", modelID: "new" }, catalog)).toEqual({ providerID: "p", modelID: "new" })
   expect(calls).toEqual(["list", "list"])
+  const empty = { model: { list: async () => ({ location, data: [] }) } } as unknown as Pick<SmallModelClient, "model">
+  expect(await resolveExplicitModel(empty, location, signal(), { providerID: "p", modelID: "x" })).toEqual({ providerID: "p", modelID: "x" })
+  const failing = { model: { list: async () => { throw new Error("offline") } } } as unknown as Pick<SmallModelClient, "model">
+  expect(await resolveExplicitModel(failing, location, signal(), { providerID: "p", modelID: "x" })).toEqual({ providerID: "p", modelID: "x" })
+  // Review 40-R1 finding 1: a list without the model's provider (provider not loaded or failed) cannot judge.
+  const otherProvider = { model: { list: async () => ({ location, data: [model({ providerID: "other", id: "y" })] }) } } as unknown as Pick<SmallModelClient, "model">
+  expect(await resolveExplicitModel(otherProvider, location, signal(), { providerID: "p", modelID: "x" })).toEqual({ providerID: "p", modelID: "x" })
 })
 
 test("missing default model anchors on the first enabled text model provider", async () => {

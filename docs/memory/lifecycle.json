@@ -1,0 +1,19 @@
+{
+  "notes": {
+    "repository-guide": {
+      "archive": "docs/memory/archive/repository-guide.md",
+      "at": "2026-12-17T21:17:41+00:00",
+      "note_sha256": "20d97cf8c24b32837d4c37e143f3d16be4deeddee0f2a3a56a5774fbc090366a",
+      "origin": "unknown",
+      "reason": "Restates README.md and AGENTS.md; orientation aid with no durable decision",
+      "review": {
+        "basis": "unknown",
+        "recorded": "2026-12-17T21:17:41+00:00",
+        "reference": null
+      },
+      "scope": "repo",
+      "state": "archived"
+    }
+  },
+  "version": 1
+}

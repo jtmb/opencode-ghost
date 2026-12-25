@@ -1,0 +1,29 @@
+{
+  "notes": {
+    "desktop-settings-and-cadence": {
+      "fingerprint": "dfd1a0d739a357d96eb0f3d2c18d091d35a7a6e616b285752c5dbcc729943e9b",
+      "outcome": "checked",
+      "proposal_sha256": null,
+      "recorded": "2026-12-17T20:40:03+00:00"
+    },
+    "free-test-models": {
+      "fingerprint": "e5dd957f97097e42e8e2e7597a94cb720b8adc743519571e90074b1f2ba6c299",
+      "outcome": "updated",
+      "proposal_sha256": "26ab10143147e2cf1eb06d95b2240778d84c4b5086e34b73277b90fae8fe7fd3",
+      "recorded": "2026-12-17T21:17:42+00:00"
+    },
+    "ghost-install-without-automatic-generation": {
+      "fingerprint": "92b39a9e97fc8edc6fbb4acff332f157a3f925bc4c8311571549f843673ef4f5",
+      "outcome": "updated",
+      "proposal_sha256": "26ab10143147e2cf1eb06d95b2240778d84c4b5086e34b73277b90fae8fe7fd3",
+      "recorded": "2026-12-17T21:17:43+00:00"
+    },
+    "ghost-window-build-report": {
+      "fingerprint": "1c98561acd508d99d188ab85bf4b2436ca959c4f1b973aac1830c7a5bf0ef8d6",
+      "outcome": "updated",
+      "proposal_sha256": "26ab10143147e2cf1eb06d95b2240778d84c4b5086e34b73277b90fae8fe7fd3",
+      "recorded": "2026-12-17T21:17:43+00:00"
+    }
+  },
+  "version": 1
+}

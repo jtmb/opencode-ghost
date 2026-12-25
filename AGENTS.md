@@ -49,7 +49,12 @@ bash scripts/changelog.sh check
   listeners cannot reliably cancel generation or dismiss previews.
 - **Generation is stateless.** Suggestions come from `context.client.generate.text`,
   which creates no session. Never reintroduce a hidden-session fallback.
-- **Default to the small model.** Runtime and option overrides precede the
+- **Desktop's automatic choice is a free model** (owner, 2026-12-22;
+  `src/free-model.ts`). Every listed price must be zero; no price listed is not
+  free. A refusal goes on to the next free model, also of another provider, and
+  never to a paid one. Without a free model the choice is greyed out with the
+  reason.
+- **In the terminal, default to the small model.** Runtime and option overrides precede the
   effective public title-agent model, then the host's same-provider small-model
   family policy. Never call generation without a resolved model or fall back to
   the main model/another provider. Recheck cancellation and route after resolution.

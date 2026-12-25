@@ -1,0 +1,30 @@
+id = "opencode-ghost"
+name = "Ghost"
+version = "1.4.0"
+contract = "1.21"
+description = "Suggests your next message as dimmed text in the empty composer; Tab or Right Arrow inserts it."
+capabilities = ["server-write"]
+
+[[settings_search]]
+page = "ghost"
+id = "ghost-suggestions"
+title = "Show suggestions"
+keywords = "ghost autosuggest next prompt composer"
+
+[[settings_search]]
+page = "ghost"
+id = "ghost-automatic"
+title = "After each reply"
+keywords = "ghost automatic interval debounce"
+
+[[settings_search]]
+page = "ghost"
+id = "ghost-model"
+title = "Suggestion model"
+keywords = "ghost model provider model picker search"
+
+[[settings_search]]
+page = "ghost"
+id = "ghost-status"
+title = "Event toasts"
+keywords = "ghost diagnostics toast last result"

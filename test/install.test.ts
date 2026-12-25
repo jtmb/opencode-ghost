@@ -85,9 +85,23 @@ function sandbox(options: { cli?: (configDir: string) => unknown | null; tui?: (
   if (options.tuiRaw !== undefined) writeFileSync(tuiPath, options.tuiRaw)
   options.before?.(configDir)
 
+  const env: Record<string, string | undefined> = {
+    ...process.env,
+    HOME: home,
+    PATH: sandboxPath(binDir),
+    XDG_CONFIG_HOME: config,
+    GHOST_TEST_CONFIG: configDir,
+  }
+  // Windows environment names are case-insensitive. Spreading a process whose environment
+  // carries both `Path` and `PATH` can leave the explicit value shadowed in the child, so
+  // keep only the normalized PATH we built for this sandbox.
+  for (const key of Object.keys(env)) {
+    if (key !== "PATH" && key.toLowerCase() === "path") delete env[key]
+  }
+
   const result = Bun.spawnSync([bashPath(), join(repoDir, "install.sh"), ...(options.all ? ["--all"] : [])], {
     cwd: repoDir,
-    env: { ...process.env, HOME: home, PATH: sandboxPath(binDir), XDG_CONFIG_HOME: config, GHOST_TEST_CONFIG: configDir },
+    env,
     stdout: "pipe",
     stderr: "pipe",
   })
@@ -166,6 +180,8 @@ describe("install.sh cli.json registration", () => {
     }
   })
 
+  // Twelve install.sh spawns measured at 217.5 ms each on PowerShell (2.6 s total) against the
+  // 5 s default, so there is no headroom: 15 s is about 3× the observed worst case, not a promise it can never fail.
   test("unrelated legacy JSONC and invalid configs do not block installation", () => {
     for (const name of ["tui.json", "tui.jsonc"]) {
       for (const raw of ['{ // comment\n "plugin": ["other"] }', "{broken", "null", "[]", "false", '{"plugin": 1}']) {
@@ -176,7 +192,7 @@ describe("install.sh cli.json registration", () => {
         expect(run.result.stderr.toString()).toContain("Warning:")
       }
     }
-  })
+  }, { timeout: 15_000 })
 
   test("legacy tui.jsonc migrates JSON registrations and rejects unparseable ghost references", () => {
     const valid = sandbox({ before: (dir) => writeFileSync(join(dir, "tui.jsonc"), '{"plugin":["opencode-ghost"]}') })

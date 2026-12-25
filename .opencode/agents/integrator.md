@@ -111,4 +111,6 @@ repository's current handoff or board before acting.
 - Do not delegate to another agent.
 - Shell commands run with your own filesystem authority. The edit permissions
   are enforced; shell is not a sandbox. Do not use shell redirection to bypass
-  them.
+  them. Scratch files go under `artifacts/` (for example `artifacts/temp/`),
+  never the repository root; do not use shell to write files your edit rules
+  deny.

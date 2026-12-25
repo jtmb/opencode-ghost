@@ -1,0 +1,16 @@
+---
+{"version":1,"owner":"opencode-memory","scope":"repo","id":"desktop-settings-and-cadence","title":"Ghost is configured in Desktop Settings and suggests on an interval","tags":["desktop","settings","cadence","ghost"],"kind":"decision","updated":"2026-12-22","verified":"2026-12-22","sources":["gui/init.js","src/desktop-settings.ts","src/desktop-cadence.ts","README.md"],"origin":"user-instruction","review":{"basis":"user-instruction","reference":"Owner turn 2026-11-25 in ses_<redacted>: make a settings entry in the opencode desktop settings to configure ghost; should not be triggering on every response only on an interval; Skip TUI validation, focus on desktop features, record these decisions"},"claims":[{"id":"desktop-settings-page","type":"decision","status":"active","evidence":["gui/init.js","src/desktop-settings.ts"],"review":{"basis":"user-instruction","reference":"Owner turn 2026-11-25 (settings entry decision)"}},{"id":"automatic-interval","type":"decision","status":"active","evidence":["src/desktop-cadence.ts","README.md"],"review":{"basis":"user-instruction","reference":"Owner turn 2026-11-25 (only on an interval)"}},{"id":"desktop-only-scope","type":"decision","status":"active","evidence":["README.md"],"review":{"basis":"user-instruction","reference":"Owner turn 2026-11-25 (skip TUI validation)"}}]}
+---
+
+# Ghost Desktop settings and cadence
+
+Owner decisions recorded 2026-11-25 in the Ghost chat `ses_<redacted>`:
+
+- Ghost is configured from a native OpenCode Desktop **Settings → Ghost** page, not by editing `opencode.json(c)` or `cli.json`. Values live in the desktop plugin store owned by the plugin.
+- Automatic desktop suggestions must not fire on every response. They run only after a successful execution, with a cancellable debounce and a configurable minimum interval between automatic requests; there is no priming on load, session switch or elapsed time.
+- Desktop is the current scope. The terminal part, its registration, installer and Bun/OpenTUI checks are unchanged and are not acceptance gates for desktop work.
+- Desktop verification: on 2.6 the Node-only `check:native` path (GUI typecheck, `gui/lib/core.js` freshness, `node --check` on both window files, `test/native-gui.test.mjs`). The legacy `check:desktop` path and the 2.5 bundle were removed on 2026-12-21. It is backed by a real Desktop interaction; never substitute a mock or `plugin list` for the app check.
+
+Implementation defaults (not owner statements): model selection offers three choices (owner 2026-12-07): on 2.5 Configured default, an automatic choice, or an explicit `provider/model` from the searchable list; on 2.6 the same choices are Source "Plugin setting, else automatic", "Automatic free model" (since 2026-12-22, see `desktop-automatic-free-model`) or "Explicit model", with the picker in Explicit choice and In use naming the effective model. The desktop part never falls back to the composer's main model or to a paid model; a failed request still consumes the automatic interval; one suggestion is retained and hidden while a draft is present. Settings may unmount the chat screen: use the active tab or the remembered routed chat only while its tab is open, and an active draft clears it.
+
+Evidence: gui/init.js; src/desktop-settings.ts; src/desktop-cadence.ts; README.md.

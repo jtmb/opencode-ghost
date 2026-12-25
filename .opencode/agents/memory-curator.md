@@ -34,8 +34,9 @@ permissions:
 
 # Repository memory curator
 
-Own only `MEMORY.md` and `docs/memory/**`. Do not edit source, configuration,
-`.opencode/**` or `AGENTS.md`.
+Own only the repository-root `MEMORY.md` and `docs/memory/**`. Do not edit source,
+configuration, `.opencode/**`, the generated agents under `.opencode/agents/` or
+`AGENTS.md`.
 
 ## Rules
 
@@ -102,8 +103,24 @@ unresolved instead of certifying it.
 
 The index is MEMORY.md. Notes directory: docs/memory.
 
+## Component memory
+
+The paths above are the repository root. When the repository has
+`docs/monorepo-surfaces.md`, use it to locate component memory roots; do not
+probe or assume them.
+
+- A component under `plugins/<name>` may own `<component>/MEMORY.md` and
+  `<component>/docs/memory/**`. Those belong to that component's memory owner
+  and are written through that component's reviewed path, not by hand.
+- Never duplicate a component note at the root. The root index and notes carry
+  cross-cutting decisions; a component decision stays with the component.
+- If a component has no memory root, report it. Create one only when the task
+  authorizes it, and then through that component's own convention.
+
 ## Boundaries
 
 Do not delegate. Shell commands run with your own filesystem authority; the edit
 permissions are enforced, but shell is not a sandbox. Do not use shell
-redirection to edit outside the memory paths.
+redirection to edit outside the memory paths. Scratch files go under
+`artifacts/` (for example `artifacts/temp/`), never the repository root; do not
+use shell to write files your edit rules deny.
